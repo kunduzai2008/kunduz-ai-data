@@ -8,9 +8,12 @@ jobs:
     steps:
       - name: Download files
         run: |
-          curl -L -o TikTokModCloud_2.0.0.apk "https://drive.usercontent.google.com/download?id=1ENTglk2SUBT4WGRnGPR-h2BAIlfpRfA9&export=download&confirm=t"
-          curl -L -o TikTokModCloud_Plugin_2.50.apk "https://drive.usercontent.google.com/download?id=1OgRDHC-RTIubzHcMWIHbSmKGUxXvjoB2&export=download&confirm=t"
+          pip install -q gdown
+          gdown 1ENTglk2SUBT4WGRnGPR-h2BAIlfpRfA9 -O TikTokModCloud_2.0.0.apk
+          gdown 1OgRDHC-RTIubzHcMWIHbSmKGUxXvjoB2 -O TikTokModCloud_Plugin_2.50.apk
           ls -lh
+          test "$(stat -c%s TikTokModCloud_2.0.0.apk)" -gt 100000000
+          test "$(stat -c%s TikTokModCloud_Plugin_2.50.apk)" -gt 1000000
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
