@@ -1,0 +1,21 @@
+name: Release TikTok
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download files
+        run: |
+          curl -L -o TikTokModCloud_2.0.0.apk "https://drive.usercontent.google.com/download?id=1ENTglk2SUBT4WGRnGPR-h2BAIlfpRfA9&export=download&confirm=t"
+          curl -L -o TikTokModCloud_Plugin_2.50.apk "https://drive.usercontent.google.com/download?id=1OgRDHC-RTIubzHcMWIHbSmKGUxXvjoB2&export=download&confirm=t"
+          ls -lh
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: tiktok-2.0.0
+          name: TikTok 2.0.0
+          files: |
+            TikTokModCloud_2.0.0.apk
+            TikTokModCloud_Plugin_2.50.apk
